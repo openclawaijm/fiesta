@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON NIGHTS CULIACÁN | La Fiesta Más Esperada</title>
+    <meta name="description" content="Vive la experiencia más exclusiva de Culiacán. Música, luces y energía sin límites. Reserva tu lugar ahora.">
+
+    <!-- Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== VARIABLES & CONFIG ==================== */
+        :root {
+            --neon-purple: #a855f7;
+            --neon-pink: #ec4899;
+            --neon-blue: #3b82f6;
+            --dark-bg: #0a0a0f;
+            --dark-card: #12121a;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ==================== ANIMACIONES ==================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.8); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .animate-gradient {
+            background: linear-gradient(-45deg, #a855f7, #ec4899, #3b82f6, #8b5cf6);
+            background-size: 400% 400%;
+            animation: gradient-shift 10s ease infinite;
+        }
+
+        .animate-slide-up {
+            animation: slide-up 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* ==================== UTILIDADES PERSONALIZADAS ==================== */
+        .text-gradient {
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+
+        .neon-border {
+            position: relative;
+        }
+
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink), var(--neon-blue));
+            border-radius: 1rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .neon-border:hover::before {
+            opacity: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(168, 85, 247, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.3) 0%, transparent 70%),
+                        radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+                        radial-gradient(ellipse at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%);
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid var(--neon-purple);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            font-size: 1.1rem;
+        }
+
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .hero-info-item i {
+            color: var(--neon-purple);
+            font-size: 1.2rem;
+        }
+
+        .cta-main {
+            display: inline-block;
+            padding: 1.25rem 3.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .cta-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cta-main:hover::before {
+            opacity: 1;
+        }
+
+        .cta-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+        }
+
+        .cta-main span {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ==================== SECTIONS GENERALES ==================== */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ==================== DESCRIPCIÓN ==================== */
+        .description-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ==================== LINEUP ==================== */
+        .lineup {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--dark-card) 100%);
+        }
+
+        .djs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dj-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            aspect-ratio: 3/4;
+            group: cursor-pointer;
+        }
+
+        .dj-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dj-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .dj-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            transition: background 0.3s ease;
+        }
+
+        .dj-card:hover .dj-overlay {
+            background: linear-gradient(to top, rgba(168, 85, 247, 0.9) 0%, rgba(236, 72, 153, 0.7) 100%);
+        }
+
+        .dj-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.3s ease 0.1s;
+        }
+
+        .dj-genre {
+            color: var(--text-muted);
+            font-size: 1rem;
+            transform: translateY(20px);
+            transition: transform 0.3s ease 0.2s;
+        }
+
+        .dj-card:hover .dj-name,
+        .dj-card:hover .dj-genre {
+            transform: translateY(0);
+        }
+
+        /* ==================== COVER ==================== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--neon-purple);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MÁS VENDIDO';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--neon-pink);
+            color: white;
+            padding: 0.25rem 2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .pricing-type {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .pricing-price {
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-price span {
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--neon-purple);
+            margin-right: 0.5rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--neon-purple);
+            color: var(--text-light);
+            font-weight: 600;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--neon-purple);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+
+        /* ==================== GALERÍA ==================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(168, 85, 247, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        @media (max-width: 768px) {
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+        }
+
+        /* ==================== UBICACIÓN ==================== */
+        .location {
+            background: var(--dark-card);
+        }
+
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-address {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .location-address h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .location-address p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-container {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            filter: grayscale(30%) contrast(110%);
+        }
+
+        /* ==================== FORMULARIO ==================== */
+        .form-section {
+            background: linear-gradient(180deg, var(--dark-card) 0%, var(--dark-bg) 100%);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a855f7'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+            padding-right: 3rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-blue));
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-success.show {
+            display: block;
+            animation: slide-up 0.5s ease-out;
+        }
+
+        .form-success i {
+            font-size: 3rem;
+            color: #22c55e;
+            margin-bottom: 1rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--dark-card);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ==================== WHATSAPP FLOTANTE ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1rem;
+            }
+
+            .hero-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+
+        <!-- Partículas (JS las generará) -->
+        <div id="particles"></div>
+
+        <div class="hero-content">
+            <span class="event-badge animate-pulse-glow">25 ABRIL 2025</span>
+
+            <h1 class="hero-title text-gradient animate-slide-up">
+                NEON NIGHTS
+            </h1>
+
+            <p class="hero-subtitle animate-slide-up delay-100">
+                Culiacán Vibra Fuerte
+            </p>
+
+            <div class="hero-info animate-slide-up delay-200">
+                <div class="hero-info-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Viernes, 25 de Abril 2025</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="far fa-clock"></i>
+                    <span>10:00 PM - 4:00 AM</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Club Punto Oeste, Culiacán</span>
+                </div>
+            </div>
+
+            <a href="#registro" class="cta-main animate-slide-up delay-300">
+                <span>¡RESERVA TU LUGAR!</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== DESCRIPCIÓN ==================== -->
+    <section id="descripcion">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title text-gradient">¿Qué te espera?</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="description-grid">
+            <div class="feature-card glass-card scroll-reveal delay-100">
+                <i class="fas fa-music feature-icon"></i>
+                <h3>Música que mueve</h3>
+                <p>Desde house progresivo hasta los éxitos del momento. Una curaduría musical diseñada para hacerte vibrar toda la noche.</p>
+            </div>
+
+            <div class="feature-card glass-card scroll-reveal delay-200">
+                <i class="fas fa-lightbulb feature-icon"></i>
+                <h3>Atmósfera única</h3>
+                <p>Luces láser, neón y proyecciones visuales crean una experiencia inmersiva que transporta tu noche a otro nivel.</p>
+            </div>
+
+            <div class="feature-card glass-card scroll-reveal delay-300">
+                <i class="fas fa-user-tie feature-icon"></i>
+                <h3>Código de vestimenta</h3>
+                <p>MODA URBANA elegante. Looks que impactan. Zapatos cerrados para caballeros, tacones para damas. ¡Brilla!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LINEUP ==================== -->
+    <section id="lineup" class="lineup">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title text-gradient">Nuestros DJs</h2>
+            <p class="text-muted text-lg">Los artistas que harán de esta noche algo legendario</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="djs-grid">
+            <!-- DJ 1 -->
+            <div class="dj-card glass-card scroll-reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1571266028243-d220c6e8583a?w=600&h=800&fit=crop" alt="DJ Neon">
+                <div class="dj-overlay">
+                    <h3 class="dj-name">LUNA VELVET</h3>
+                    <p class="dj-genre">Deep House / Melodic Techno</p>
+                </div>
+            </div>
+
+            <!-- DJ 2 -->
+            <div class="dj-card glass-card scroll-reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1516214104703-d870798883c5?w=600&h=800&fit=crop" alt="DJ Phoenix">
+                <div class="dj-overlay">
+                    <h3 class="dj-name">OSCAR RHYTHM</h3>
+                    <p class="dj-genre">Reggaetón / Latin Hits</p>
+                </div>
+            </div>
+
+            <!-- DJ 3 -->
+            <div class="dj-card glass-card scroll-reveal delay-300">
+                <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?w=600&h=800&fit=crop" alt="DJ Spark">
+                <div class="dj-overlay">
+                    <h3 class="dj-name">KRYSTAL BEATS</h3>
+                    <p class="dj-genre">Pop / Commercial</p>
+                </div>
+            </div>
+
+            <!-- DJ 4 -->
+            <div class="dj-card glass-card scroll-reveal delay-400">
+                <img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=600&h=800&fit=crop" alt="DJ Echo">
+                <div class="dj-overlay">
+                    <h3 class="dj-name">CYBER WAVE</h3>
+                    <p class="dj-genre">Electronic / Bass Music</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COVER ==================== -->
+    <section id="pricing">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title text-gradient">Cover & Acceso</h2>
+            <p class="text-muted text-lg">Elige tu experiencia. General o VIP.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Precio General -->
+            <div class="pricing-card glass-card scroll-reveal delay-100">
+                <h3 class="pricing-type">General</h3>
+                <div class="pricing-price">$350<span>MXN</span></div>
+                <p class="text-muted mb-6">Precio preventa</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Acceso general</li>
+                    <li><i class="fas fa-check"></i> Barra libre hasta 12 AM</li>
+                    <li><i class="fas fa-check"></i> Guardarropa incluido</li>
+                    <li><i class="fas fa-check"></i> Zona de baile</li>
+                </ul>
+                <a href="#registro" class="btn-outline">Comprar preventa</a>
+            </div>
+
+            <!-- Precio VIP -->
+            <div class="pricing-card featured glass-card scroll-reveal delay-200">
+                <div class="absolute-top-right">MÁS VENDIDO</div>
+                <h3 class="pricing-type">VIP</h3>
+                <div class="pricing-price">$650<span>MXN</span></div>
+                <p class="text-muted mb-6">Precio preventa</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Área VIP exclusiva</li>
+                    <li><i class="fas fa-check"></i> Mesa reservada</li>
+                    <li><i class="fas fa-check"></i> Botella de bienvenida</li>
+                    <li><i class="fas fa-check"></i> Barra libre toda la noche</li>
+                    <li><i class="fas fa-check"></i> Acceso prioritario</li>
+                </ul>
+                <a href="#registro" class="btn-outline">Reservar VIP</a>
+            </div>
+
+            <!-- Taquilla -->
+            <div class="pricing-card glass-card scroll-reveal delay-300">
+                <h3 class="pricing-type">Taquilla</h3>
+                <div class="pricing-price">$500<span>MXN</span></div>
+                <p class="text-muted mb-6">Precio del día</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Acceso general</li>
+                    <li><i class="fas fa-check"></i> Barra libre hasta 12 AM</li>
+                    <li><i class="fas fa-check"></i> Guardarropa incluido</li>
+                    <li><i class="fas fa-check"></i> sujeto a disponibilidad</li>
+                </ul>
+                <a href="#registro" class="btn-outline">Comprar en taquilla</a>
+            </div>
+        </div>
+
+        <p class="text-center text-muted mt-8 scroll-reveal">
+            <i class="fas fa-id-card"></i> Requisito: 18+ | Identificación oficial obligatoria
+        </p>
+    </section>
+
+    <!-- ==================== GALERÍA ==================== -->
+    <section id="galeria">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title text-gradient">La Experiencia</h2>
+            <p class="text-muted text-lg">Así se vive NEON NIGHTS</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?w=800&h=600&fit=crop" alt="Fiesta 1">
+            </div>
+            <div class="gallery-item scroll-reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&h=600&fit=crop" alt="Fiesta 2">
+            </div>
+            <div class="gallery-item scroll-reveal delay-300">
+                <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&h=600&fit=crop" alt="Fiesta 3">
+            </div>
+            <div class="gallery-item scroll-reveal delay-400">
+                <img src="https://images.unsplash.com/photo-1533174072545-e8d4aa97edf9?w=800&h=600&fit=crop" alt="Fiesta 4">
+            </div>
+            <div class="gallery-item scroll-reveal delay-500">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=600&fit=crop" alt="Fiesta 5">
+            </div>
+            <div class="gallery-item scroll-reveal delay-500">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600&h=600&fit=crop" alt="Fiesta 6">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== UBICACIÓN ==================== -->
+    <section id="ubicacion" class="location">
+        <div class="location-container">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title text-gradient">Ubicación</h2>
+                <p class="text-muted text-lg">En el corazón de Culiacán</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="location-address scroll-reveal">
+                <h3>Club Punto Oeste</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--neon-pink); margin-right: 0.5rem;"></i>
+                Av. Álvaro Obregón 1650, Col. Desarrollo Urbano Tres Ríos, 80030 Culiacán, Sinaloa</p>
+                <p class="mt-2"><i class="fas fa-car" style="color: var(--neon-purple); margin-right: 0.5rem;"></i>
+                Estacionamiento gratuito disponible</p>
+            </div>
+
+            <div class="map-container scroll-reveal">
+                <!-- Mapa de Google Maps - Ubicación simulada en Culiacán -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.0445343342656!2d-107.38782092457586!3d24.79737197808886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86aa73b8f6e7b6c1%3A0x77a0c564a72b3b57!2sAv.%20%C3%81lvaro%20Obreg%C3%B3n%2C%20Culiac%C3%A1n%2C%20Sinaloa!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORMULARIO ==================== -->
+    <section id="registro" class="form-section">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title text-gradient">Reserva tu lugar</h2>
+            <p class="text-muted text-lg">¡No te quedes fuera! Cupos limitados.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="form-container scroll-reveal">
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="name" class="form-label">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="form-input"
+                        placeholder="Tu nombre"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Teléfono (WhatsApp)</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        class="form-input"
+                        placeholder="Ej: 6641234567"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="people" class="form-label">Número de personas</label>
+                    <select id="people" name="people" class="form-input form-select" required>
+                        <option value="">Selecciona</option>
+                        <option value="1">1 persona</option>
+                        <option value="2">2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                        <option value="6+">6 o más personas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticketType" class="form-label">Tipo de cover</label>
+                    <select id="ticketType" name="ticketType" class="form-input form-select" required>
+                        <option value="">Selecciona</option>
+                        <option value="general-preventa">General Preventa ($350)</option>
+                        <option value="vip-preventa">VIP Preventa ($650)</option>
+                        <option value="taquilla">Taquilla General ($500)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                    Confirmar reserva
+                </button>
+            </form>
+
+            <div id="formSuccess" class="form-success">
+                <i class="fas fa-check-circle"></i>
+                <h3 style="color: #22c55e; margin: 1rem 0;">¡Reserva exitosa!</h3>
+                <p class="text-muted">Te contactaremos por WhatsApp en menos de 1 hora para confirmar los detalles de tu reserva.</p>
+                <p class="text-muted mt-2"><strong>¡Nos vemos en NEON NIGHTS!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-logo">NEON NIGHTS</div>
+        <p class="footer-tagline">Culiacán vibra fuerte</p>
+
+        <div class="social-icons">
+            <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-link" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEON NIGHTS CULIACÁN. Todos los derechos reservados.</p>
+            <p class="mt-2">Evento 18+ | Identificación oficial obligatoria</p>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP FLOTANTE ==================== -->
+    <a
+        href="https://wa.me/526641234567?text=Hola!%20Quiero%20reservar%20mi%20lugar%20para%20NEON%20NIGHTS%20Culiacán.%20Seríamos%20..."
+        target="_blank"
+        class="whatsapp-float"
+        aria-label="Contactar por WhatsApp"
+    >
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== PARTÍCULAS EN HERO ====================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+
+                // Animar partículas
+                const duration = Math.random() * 10 + 10;
+                const keyframes = [
+                    { transform: `translate(0, 0)`, opacity: particle.style.opacity },
+                    { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * -100}px)`, opacity: 0 }
+                ];
+
+                particle.animate(keyframes, {
+                    duration: duration * 1000,
+                    iterations: Infinity,
+                    easing: 'ease-out'
+                });
+
+                container.appendChild(particle);
+            }
+        }
+
+        // ==================== SCROLL REVEAL ====================
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        // ==================== FORMULARIO ====================
+        function initForm() {
+            const form = document.getElementById('reservationForm');
+            const successMessage = document.getElementById('formSuccess');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Simular envío (en producción iría a backend)
+                setTimeout(() => {
+                    form.style.display = 'none';
+                    successMessage.classList.add('show');
+
+                    // Opcional: Resetear formulario después de 5 segundos
+                    setTimeout(() => {
+                        form.reset();
+                        form.style.display = 'block';
+                        successMessage.classList.remove('show');
+                    }, 10000);
+                }, 500);
+            });
+        }
+
+        // ==================== SMOOTH SCROLL ====================
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initForm();
+            initSmoothScroll();
+            revealOnScroll(); // Check inicial
+
+            window.addEventListener('scroll', revealOnScroll);
+        });
+
+        // ==================== ANIMACIÓN FLOTANTE ELEMENTOS ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
